@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Modern Weather Report</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="weather-clear"> <!-- Default class -->
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>SkyCast</h1>
+            </div>
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+                <button id="geo-btn" title="Current Location"><i class="fas fa-location-crosshairs"></i></button>
+            </div>
+        </header>
+
+        <main id="weather-content" class="hidden">
+            <section class="current-weather glass">
+                <div class="main-info">
+                    <div class="location-time">
+                        <h2 id="city-name">--</h2>
+                        <p id="current-date">--</p>
+                    </div>
+                    <div class="temp-container">
+                        <img id="weather-icon" src="" alt="Weather Icon" class="main-icon">
+                        <span id="temperature">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="condition" id="weather-condition">--</div>
+                    <div class="min-max">
+                        <span>L: <span id="min-temp">--</span>°C</span>
+                        <span>H: <span id="max-temp">--</span>°C</span>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <i class="fas fa-droplet"></i>
+                        <div class="info">
+                            <p class="label">Humidity</p>
+                            <p class="value"><span id="humidity">--</span>%</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-wind"></i>
+                        <div class="info">
+                            <p class="label">Wind Speed</p>
+                            <p class="value"><span id="wind-speed">--</span> km/h</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-gauge-high"></i>
+                        <div class="info">
+                            <p class="label">Pressure</p>
+                            <p class="value"><span id="pressure">--</span> hPa</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-sun"></i>
+                        <div class="info">
+                            <p class="label">Sunrise</p>
+                            <p class="value" id="sunrise-time">--</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-moon"></i>
+                        <div class="info">
+                            <p class="label">Sunset</p>
+                            <p class="value" id="sunset-time">--</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="info">
+                            <p class="label">Local Time</p>
+                            <p class="value" id="local-time">--</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast glass">
+                <h3>5-Day Forecast</h3>
+                <div class="forecast-grid" id="forecast-container">
+                    <!-- Forecast items injected by JS -->
+                </div>
+            </section>
+        </main>
+
+        <div id="loading" class="loading-container hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <div id="error-message" class="error-container hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="error-text">City not found. Please try again.</p>
+            <button onclick="document.getElementById('error-message').classList.add('hidden')">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
